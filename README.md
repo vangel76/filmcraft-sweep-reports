@@ -34,6 +34,7 @@ We group PRs by related behavior or shared test setup and size each batch by how
 | [66–70](batches-66-70.md) | 26 | 23 | 3 | 0 |
 | [71–75](batches-71-75.md) | 30 | 25 | 2 | 3 |
 | [76–80](batches-76-80.md) | 25 | 19 | 5 | 1 |
+| [81–85](batches-81-85.md) | 25 | 21 | 4 | 0 |
 
 Each linked report explains the method and verdicts and contains the evidence for every listed PR. Use the results to prioritize merge review for the tested commits and scenarios.
 
@@ -69,6 +70,10 @@ We reran the four checks from Batch 13 with the baseline `main` executable in bo
 - [#3278](https://github.com/storytold/filmcraft/pull/3278) · Both Release builds imported the portrait clip as a 1920 × 1080 sequence when the first video reference declared 1080 × 1920 through FilmCraft media metadata. The PR's separate image-bounds fixture also yielded 1920 × 1080 in the combined build. [Batch 79](batches-76-80.md#pr-verdicts)
 - [#2123](https://github.com/storytold/filmcraft/pull/2123) · The original five-PR Release UI target could not compile because the Lao system-font fallback referenced an undefined LAO_SAMPLE. The standalone merge contains the same source file. The full batch also produced an invalid Lao/Thai expression in a theme test. [Batch 80](batches-76-80.md#pr-verdicts)
 - [#2251](https://github.com/storytold/filmcraft/pull/2251) · The combined replay selected Dutch, Danish and Finnish and showed the expected File and Open Project labels. Hindi was advertised by the PR but hi-IN still selected English on both builds. The tested PR head has no Hindi catalog. [Batch 80](batches-76-80.md#pr-verdicts)
+- [#4733](https://github.com/storytold/filmcraft/pull/4733) · The four-PR Release integration test initially failed to build because a new quit test constructed an export Report without encoder and warnings. With the test driver and fixture updated locally, the combined replay held the window open and offered cancel or confirm during a simulated running export. Main closed without that confirmation. [Batch 82](batches-81-85.md#pr-verdicts)
+- [#4936](https://github.com/storytold/filmcraft/pull/4936) · The original Release UI library failed to compile because two implementations defined FilmcraftApp::set_mode. Both source files are identical in the standalone merge. [Batch 82](batches-81-85.md#pr-verdicts)
+- [#3745](https://github.com/storytold/filmcraft/pull/3745) · The original Release engine target could not compile because the importer expected the old marker-color type and omitted three fields in the current Marker structure. The standalone merge produced the same importer source. [Batch 83](batches-81-85.md#pr-verdicts)
+- [#4579](https://github.com/storytold/filmcraft/pull/4579) · The original Release integration test failed to compile because a merged automation helper used Value without importing it. After qualifying that type in the local fixture, the combined test showed a duration-sized preview during the drag. The paired baseline did not expose the preview element during the drag. [Batch 84](batches-81-85.md#pr-verdicts)
 
 ## Inconclusive PRs
 

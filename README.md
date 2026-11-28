@@ -36,6 +36,7 @@ We group PRs by related behavior or shared test setup and size each batch by how
 | [76–80](batches-76-80.md) | 25 | 19 | 5 | 1 |
 | [81–85](batches-81-85.md) | 25 | 21 | 4 | 0 |
 | [86–90](batches-86-90.md) | 25 | 15 | 5 | 5 |
+| [91–95](batches-91-95.md) | 25 | 19 | 3 | 3 |
 
 Each linked report explains the method and verdicts and contains the evidence for every listed PR. Use the results to prioritize merge review for the tested commits and scenarios.
 
@@ -80,6 +81,9 @@ We reran the four checks from Batch 13 with the baseline `main` executable in bo
 - [#2429](https://github.com/storytold/filmcraft/pull/2429) · Both imports took a 50% clip from source frame 408 rather than 204. After the test helper was adapted to the current clip range API, the candidate export still wrote the wrong frame-based in/out range. [Batch 87](batches-86-90.md#pr-verdicts)
 - [#2455](https://github.com/storytold/filmcraft/pull/2455) · The initial target failed to compile because the title importer called the old adjustments signature. The adapted replay compiled but neither main nor the replay produced the V2 connected title in the paired import fixture. [Batch 87](batches-86-90.md#pr-verdicts)
 - [#3972](https://github.com/storytold/filmcraft/pull/3972) · Both builds rejected the advertised captions.copyStyle and captions.pasteStyle commands as unknown. The untouched track kept 54-point SemiBold after the attempted paste from a 70-point Bold track. The tested PR tree only adds a timeline snap test in the merged diff. [Batch 88](batches-86-90.md#pr-verdicts)
+- [#1605](https://github.com/storytold/filmcraft/pull/1605) · The original five-PR Release build stopped at three E0061 errors in Effect Controls, Audio Mixer and Reference. The PR supplies nine arguments to the current ten-argument timecode widget. The three timecode controls could not be exercised. [Batch 91](batches-91-95.md#pr-verdicts)
+- [#4215](https://github.com/storytold/filmcraft/pull/4215) · The combined Release build failed after merging the buffer reuse code because the current shared ProRes frame constructor returns a Result. The local compatibility replay passed exact pixel and alpha checks, confirmed plane allocations were reused, and verified held frames remained unchanged. Main lacks the reuse decoder API, so the same reuse fixture could not compile there. [Batch 93](batches-91-95.md#pr-verdicts)
+- [#4271](https://github.com/storytold/filmcraft/pull/4271) · Pinned main reported only two channels for a six-channel AAC program configuration. The replay reported and read six channels, but channel-content verification still failed on the expected 500 Hz tone. The tested file was generated locally with a distinct tone per channel. [Batch 93](batches-91-95.md#pr-verdicts)
 
 ## Inconclusive PRs
 
@@ -96,5 +100,8 @@ We reran the four checks from Batch 13 with the baseline `main` executable in bo
 - [#4608](https://github.com/storytold/filmcraft/pull/4608) · The oriented YCbCr TIFF fixture produced the asserted dimensions and color samples on both Release builds. The local merge retained the shared TIFF adapter and these inputs showed no PR-specific change. [Batch 89](batches-86-90.md#pr-verdicts)
 - [#1978](https://github.com/storytold/filmcraft/pull/1978) · Both builds matched the scalar reverb reference bit for bit across 1, 2, 3 and 6 channels, automation and the tail. This establishes the checked output parity. Mixer throughput was not measured. [Batch 90](batches-86-90.md#pr-verdicts)
 - [#2187](https://github.com/storytold/filmcraft/pull/2187) · The same neutral beat-grid shortening reached the target within one beat and kept the complete closing phrase on both builds. The candidate also validated the resulting edit was playable. This fixture did not distinguish the newer phrase-aware scoring. [Batch 90](batches-86-90.md#pr-verdicts)
+- [#1906](https://github.com/storytold/filmcraft/pull/1906) · Both builds kept the three copied members linked through repeated copying. This reproduces the requested behavior on the pinned main and cannot distinguish the PR's effect for that scenario. [Batch 91](batches-91-95.md#pr-verdicts)
+- [#1859](https://github.com/storytold/filmcraft/pull/1859) · An MPEG audio stream remuxed into RIFF AVI opened through AviSource on both Release builds. The old MPEG-TS crate was already replaced by the shared adapter and this fixture did not distinguish the code paths. [Batch 92](batches-91-95.md#pr-verdicts)
+- [#4297](https://github.com/storytold/filmcraft/pull/4297) · Both Release builds opened the generated 7.1 LATM transport stream and returned all eight non-silent channels. Both matched FFmpeg sample output to five decimal places. The current shared AAC parser already satisfies this fixture. [Batch 92](batches-91-95.md#pr-verdicts)
 
 <!-- END GENERATED VERDICT LISTS -->

@@ -23,6 +23,7 @@ We group PRs by related behavior or shared test setup and size each batch by how
 | [11–15](batches-11-15.md) | 15 | 15 | 0 | 0 |
 | [16–20](batches-16-20.md) | 13 | 12 | 1 | 0 |
 | [21–25](batches-21-25.md) | 13 | 11 | 1 | 1 |
+| [26–30](batches-26-30.md) | 10 | 9 | 1 | 0 |
 
 Each linked report explains the method and verdicts and contains the evidence for every listed PR. Use the results to prioritize merge review for the tested commits and scenarios.
 

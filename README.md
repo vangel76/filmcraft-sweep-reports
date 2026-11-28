@@ -23,6 +23,10 @@ The three verdict counts add up to **PRs tested**. Each tested PR counts once pe
 
 Each linked report explains the method and verdicts and contains the evidence for every listed PR. Use the results to prioritize merge review for the tested commits and scenarios.
 
+## Reproduce a check
+
+The caption-gap example includes the executable CLI test from Batch 13, the expected observations on each build, and instructions to reproduce the two tested source trees. [Reproduce PR #4967](examples/caption-gap/README.md)
+
 ## Negative controls
 
 We reran the four checks from Batch 13 with the baseline `main` executable in both roles. As expected, all four checks reported **Fails in batch** when evaluating `main` as the candidate. The actual combined Release build passed the same four checks.

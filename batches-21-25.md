@@ -39,3 +39,10 @@ The three verdict counts add up to **PRs tested**. Each tested PR counts once pe
 | [#5012](https://github.com/storytold/filmcraft/pull/5012) | `37d8208764b9bd5ba5b1c4f08d6c0f60c1d4c8ce` | 22 | Works in batch | Headless Effect Controls test: main added a keyframe at 1,504,430,927,999 ticks, one tick before the out point. The batch put it on the last frame at 1,493,836,344,000 ticks and the next-keyframe control navigated to it. |
 | [#5091](https://github.com/storytold/filmcraft/pull/5091) | `53e9e3afcf58cba73a700f83cc7aacdc118aae9b` | 22 | Works in batch | Headless track resize tests: dragging V1 changed V2 from 24 to 39 points on main. Dragging the final audio track also changed A1 from 24 to 39. The batch changed only the selected track and kept contiguous row geometry. |
 | [#5299](https://github.com/storytold/filmcraft/pull/5299) | `bd593d00925863004856cd2ac3dc19f1c3b9ea03` | 21 | Works in batch | The startup media-import path on main imported a WAV and marked the clean project edited. The batch imported the WAV while keeping an empty project and the demo clean. It also preserved existing unsaved edits, and a normal import still marked the session edited. |
+
+## Local merge notes
+
+- **Batch 22.** #5091 conflicted in `crates/ui-egui/tests/it/timeline_track_height_ui.rs`. The resolution kept the existing test harness imports and added the PR’s `Queryable` import.
+- **Batch 23.** #4808 conflicted in `contributors/people.toml`. The resolution kept the contributor entries from both sides.
+- **Batch 25.** #4641 conflicted in `apps/filmcraft-cli/tests/it/cli.rs`. The resolution kept the existing hardware fallback test and the PR’s export queue test.
+- **Batch 25.** #4645 conflicted in `contributors/people.toml`. The resolution kept the contributor entries from both sides.

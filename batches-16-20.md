@@ -39,3 +39,7 @@ The three verdict counts add up to **PRs tested**. Each tested PR counts once pe
 | [#5018](https://github.com/storytold/filmcraft/pull/5018) | `da3f87ff7d3070c111797b889240f8c2bde95755` | 17 | Works in batch | AAC pre-roll test with a transient packet read failure. A repeated MP4 seek on main returned 1,848 differing samples. In the batch, retries converged to the clean reference for MP4 and Matroska, including the simulated deferred read. |
 | [#5106](https://github.com/storytold/filmcraft/pull/5106) | `771e41bc898e90eba2700901d51961911816fdbd` | 16 | Works in batch | Headless Panel menu test: main left a 4-point gap between consecutive menu items and gave them different widths. The batch drew contiguous rows of equal width. |
 | [#5221](https://github.com/storytold/filmcraft/pull/5221) | `64b33e59e84d69e0219bc6bc38fbed3be759889f` | 20 | Works in batch | Focused APV test for the indexing refactor. Both builds read a bare access unit and returned the same complete two-picture prefix before a truncated tail. The checks covered file and memory opens, different decoded frames, and a seek past the prefix holding the final image. |
+
+## Local merge notes
+
+- **Batch 18.** Git merged #4959 automatically. The merged test then failed to compile because it lacked the `Rect` and `pos2` imports. The other two PRs in the combined build, #5106 and #4810, were tested in Batch 16.

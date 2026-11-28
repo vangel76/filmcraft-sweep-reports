@@ -44,3 +44,8 @@ The three verdict counts add up to **PRs tested**. Each tested PR counts once pe
 | [#5203](https://github.com/storytold/filmcraft/pull/5203) | `4e1a4a4e2d879221fb5adc09bd938cd6fd4856b2` | 09 | Works in batch | Headless UI: with a synthetic export advancing at 50 frames per second, main reported only 25% progress and 15 seconds left. The batch included 50.0 fps in both the status element and the accessibility tree. |
 | [#5243](https://github.com/storytold/filmcraft/pull/5243) | `71074986a99ae216edc66b40e3a73593e8bbda09` | 09 | Works in batch | Headless UI: the same wheel event moved the timeline sideways by 2 seconds at both requested speeds on main. In the batch, 2× doubled horizontal and vertical travel and 0.5× halved horizontal travel, while zoom stayed constant. |
 | [#5249](https://github.com/storytold/filmcraft/pull/5249) | `6d2124d6dabacd3f11f05d091e8a31ee1903ef7d` | 09 | Works in batch | Headless UI: Alt-dragging the end of a transition on main moved only the end, yielding frames 33–69 around the cut at 48. In the batch the same drag gave frames 27–69, and dragging either edge preserved symmetry. |
+
+## Local merge notes
+
+- **Batch 06.** #4941 conflicted with #5010 in the sequence inspection command. #4941 moved to Batch 07 and the conflicting combination was dropped.
+- **Batch 07.** #4910 conflicted with #4812 in the edit source. #4910 moved to Batch 08 and the conflicting combination was dropped.

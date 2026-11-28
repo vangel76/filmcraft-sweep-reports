@@ -47,3 +47,7 @@ The three verdict counts add up to **PRs tested**. Each tested PR counts once pe
 | [#5298](https://github.com/storytold/filmcraft/pull/5298) | `3da338c45dbb01c96d621d6363e0a4b9eddf2a44` | 01 | Works in batch | FilmCraft CLI `timeline.trim`: the unlocked, sync-locked caption stayed at frame 64 on main and moved to 68 then 62 in the batch. Locked and unsynchronized tracks stayed at 64. |
 | [#5300](https://github.com/storytold/filmcraft/pull/5300) | `0af3bde1dfcb9e95c682e9bf0251cffc725eb3c4` | 05 | Works in batch | Headless UI across supported languages: on main, the German Send to Queue label measured 159 px in a 122 px button. Both buttons fit all the labels in the batch. |
 | [#5327](https://github.com/storytold/filmcraft/pull/5327) | `f0ddbfca4d07918e734e587bef2eee51d2933b0e` | 04 | Works in batch | The CLI exported one frame with each of three overlays. On main, the EXIF Orientation 6 image matched the untagged sideways image. In the batch, its output PNG matched the pre-rotated upright reference byte for byte. |
+
+## Local merge notes
+
+- **Batch 05.** Merging #5248 and #5235 encountered overlapping test additions in `crates/ui-egui/tests/it/project_panel_ui.rs`. Each resolution kept the tests from both sides.

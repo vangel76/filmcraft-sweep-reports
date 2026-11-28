@@ -1,0 +1,10 @@
+# FilmCraft PR sweep reports
+
+Targeted runtime comparisons of FilmCraft pull requests on Linux. Each report lists the exact tested PR commits, the baseline and combined Release builds, and what each check observed.
+
+| Batches | PRs tested | Works in batch | Fails in batch | Inconclusive |
+| --- | ---: | ---: | ---: | ---: |
+| [01–05](batches-01-05.md) | 21 | 21 | 0 | 0 |
+| [06–10](batches-06-10.md) | 18 | 18 | 0 | 0 |
+
+Each linked report explains the method and verdicts and contains the evidence for every listed PR. Use the results to prioritize merge review for the tested commits and scenarios.

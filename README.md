@@ -33,6 +33,7 @@ We group PRs by related behavior or shared test setup and size each batch by how
 | [61–65](batches-61-65.md) | 25 | 20 | 4 | 1 |
 | [66–70](batches-66-70.md) | 26 | 23 | 3 | 0 |
 | [71–75](batches-71-75.md) | 30 | 25 | 2 | 3 |
+| [76–80](batches-76-80.md) | 25 | 19 | 5 | 1 |
 
 Each linked report explains the method and verdicts and contains the evidence for every listed PR. Use the results to prioritize merge review for the tested commits and scenarios.
 
@@ -63,6 +64,11 @@ We reran the four checks from Batch 13 with the baseline `main` executable in bo
 - [#2802](https://github.com/storytold/filmcraft/pull/2802) · The PR’s FCP7 track-limit fixture still assigned link ID 1 to the remaining audio clip in both builds. The regression expected this clip’s link field to be empty. The production importer and test files match the standalone merge. [Batch 69](batches-66-70.md#pr-verdicts)
 - [#4390](https://github.com/storytold/filmcraft/pull/4390) · The original Release integration target failed because three added project-prompt tests called the removed Driver::new constructor. The same test file is present in the standalone merge. With the harness constructor adapted locally, the combined UI prompted before opening the chosen project and exercised Cancel, Don’t Save and Save. Main opened the chosen project immediately. [Batch 74](batches-71-75.md#pr-verdicts)
 - [#5038](https://github.com/storytold/filmcraft/pull/5038) · The original six-PR Release build failed because the new working-set match in render/src/working_set.rs omits ItemKind::Script. The same source file is present when the PR is merged alone. [Batch 75](batches-71-75.md#pr-verdicts)
+- [#3727](https://github.com/storytold/filmcraft/pull/3727) · The four-PR Release integration target failed because the auto-merged test omitted the serde_json::Value import. The standalone merge omitted it too. With the test import restored locally, the combined UI moved every selected audio clip to the same volume and undid the edit in one step. On main, the other selected clip stayed at −8 dB after the drag moved the first clip to −15.5 dB. [Batch 78](batches-76-80.md#pr-verdicts)
+- [#3928](https://github.com/storytold/filmcraft/pull/3928) · The original five-PR Release build failed to resolve filmcraft_dnx in the new export settings code. The standalone merge had the same settings source and no filmcraft-dnx dependency in the export crate. [Batch 78](batches-76-80.md#pr-verdicts)
+- [#3278](https://github.com/storytold/filmcraft/pull/3278) · Both Release builds imported the portrait clip as a 1920 × 1080 sequence when the first video reference declared 1080 × 1920 through FilmCraft media metadata. The PR's separate image-bounds fixture also yielded 1920 × 1080 in the combined build. [Batch 79](batches-76-80.md#pr-verdicts)
+- [#2123](https://github.com/storytold/filmcraft/pull/2123) · The original five-PR Release UI target could not compile because the Lao system-font fallback referenced an undefined LAO_SAMPLE. The standalone merge contains the same source file. The full batch also produced an invalid Lao/Thai expression in a theme test. [Batch 80](batches-76-80.md#pr-verdicts)
+- [#2251](https://github.com/storytold/filmcraft/pull/2251) · The combined replay selected Dutch, Danish and Finnish and showed the expected File and Open Project labels. Hindi was advertised by the PR but hi-IN still selected English on both builds. The tested PR head has no Hindi catalog. [Batch 80](batches-76-80.md#pr-verdicts)
 
 ## Inconclusive PRs
 
@@ -73,5 +79,6 @@ We reran the four checks from Batch 13 with the baseline `main` executable in bo
 - [#2030](https://github.com/storytold/filmcraft/pull/2030) · The binding registration check passed on both builds. Nest had no default key in the default and Premiere presets and retained Alt+G in the Final Cut preset. The test did not distinguish the user-visible change. [Batch 71](batches-71-75.md#pr-verdicts)
 - [#4071](https://github.com/storytold/filmcraft/pull/4071) · Both CPU renderer builds mapped the two vertical wheel offsets to the expected colors. The paired check did not drive a pointer drag, so it did not establish the UI change. [Batch 72](batches-71-75.md#pr-verdicts)
 - [#4604](https://github.com/storytold/filmcraft/pull/4604) · Both builds keyed all six hue samples at 360° and excluded cyan in the tested 180° mask. The result did not establish the change to the accepted control range. [Batch 75](batches-71-75.md#pr-verdicts)
+- [#2497](https://github.com/storytold/filmcraft/pull/2497) · With audio output disabled, both builds started Source playback for the selected demo sequence. The standalone merge of this PR produced the same tree as main. [Batch 77](batches-76-80.md#pr-verdicts)
 
 <!-- END GENERATED VERDICT LISTS -->

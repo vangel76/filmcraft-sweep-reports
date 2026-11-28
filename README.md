@@ -37,6 +37,7 @@ We group PRs by related behavior or shared test setup and size each batch by how
 | [81–85](batches-81-85.md) | 25 | 21 | 4 | 0 |
 | [86–90](batches-86-90.md) | 25 | 15 | 5 | 5 |
 | [91–95](batches-91-95.md) | 25 | 19 | 3 | 3 |
+| [96–100](batches-96-100.md) | 26 | 20 | 5 | 1 |
 
 Each linked report explains the method and verdicts and contains the evidence for every listed PR. Use the results to prioritize merge review for the tested commits and scenarios.
 
@@ -84,6 +85,11 @@ We reran the four checks from Batch 13 with the baseline `main` executable in bo
 - [#1605](https://github.com/storytold/filmcraft/pull/1605) · The original five-PR Release build stopped at three E0061 errors in Effect Controls, Audio Mixer and Reference. The PR supplies nine arguments to the current ten-argument timecode widget. The three timecode controls could not be exercised. [Batch 91](batches-91-95.md#pr-verdicts)
 - [#4215](https://github.com/storytold/filmcraft/pull/4215) · The combined Release build failed after merging the buffer reuse code because the current shared ProRes frame constructor returns a Result. The local compatibility replay passed exact pixel and alpha checks, confirmed plane allocations were reused, and verified held frames remained unchanged. Main lacks the reuse decoder API, so the same reuse fixture could not compile there. [Batch 93](batches-91-95.md#pr-verdicts)
 - [#4271](https://github.com/storytold/filmcraft/pull/4271) · Pinned main reported only two channels for a six-channel AAC program configuration. The replay reported and read six channels, but channel-content verification still failed on the expected 500 Hz tone. The tested file was generated locally with a distinct tone per channel. [Batch 93](batches-91-95.md#pr-verdicts)
+- [#1300](https://github.com/storytold/filmcraft/pull/1300) · The pinned CLI successfully imported a valid 2 × 2 YUV4MPEG2 clip. The original exclusion test failed because the merged browser still recognized .y4m. The local merge kept current YUV4MPEG2 support and the existing exclusion of .ale; adopting the full PR would hide a currently supported format. [Batch 96](batches-96-100.md#pr-verdicts)
+- [#2972](https://github.com/storytold/filmcraft/pull/2972) · The PR adds two Russian rows for Media File and Send to Queue with no tab separating the context field from the source. The production parser accepted zero and reported two malformed rows. Both labels stayed as on main even when the raw submitted lines were appended unchanged. [Batch 97](batches-96-100.md#pr-verdicts)
+- [#3848](https://github.com/storytold/filmcraft/pull/3848) · The submitted branch puts two command IDs joined by a pipe into one Turkish menu macro registration. The original Release build rejected the extra token. Main resolved ar-SA to English, and the submitted Arabic UI could not be exercised. [Batch 97](batches-96-100.md#pr-verdicts)
+- [#2420](https://github.com/storytold/filmcraft/pull/2420) · The unmodified Release test target failed because the PR constructs MediaClip by value where ItemKind::Media now expects a box. After adapting that test fixture, the unchanged proxy code returned exact original samples and channel order for all eight channels. Main returned the two proxy channels instead. [Batch 100](batches-96-100.md#pr-verdicts)
+- [#3759](https://github.com/storytold/filmcraft/pull/3759) · The original batch failed to compile because the silence-removal CommandSpec initializer lacks the required named field. Main rejected audio.removeSilence as unknown. The preview, cut and undo scenario could not run on the submitted PR. [Batch 100](batches-96-100.md#pr-verdicts)
 
 ## Inconclusive PRs
 
@@ -103,5 +109,6 @@ We reran the four checks from Batch 13 with the baseline `main` executable in bo
 - [#1906](https://github.com/storytold/filmcraft/pull/1906) · Both builds kept the three copied members linked through repeated copying. This reproduces the requested behavior on the pinned main and cannot distinguish the PR's effect for that scenario. [Batch 91](batches-91-95.md#pr-verdicts)
 - [#1859](https://github.com/storytold/filmcraft/pull/1859) · An MPEG audio stream remuxed into RIFF AVI opened through AviSource on both Release builds. The old MPEG-TS crate was already replaced by the shared adapter and this fixture did not distinguish the code paths. [Batch 92](batches-91-95.md#pr-verdicts)
 - [#4297](https://github.com/storytold/filmcraft/pull/4297) · Both Release builds opened the generated 7.1 LATM transport stream and returned all eight non-silent channels. Both matched FFmpeg sample output to five decimal places. The current shared AAC parser already satisfies this fixture. [Batch 92](batches-91-95.md#pr-verdicts)
+- [#3649](https://github.com/storytold/filmcraft/pull/3649) · Main and the combined build resolved ja-JP to Japanese and returned identical translated Check for Updates and FilmCraft Updates labels. The paired scenario did not establish an improvement over main. [Batch 97](batches-96-100.md#pr-verdicts)
 
 <!-- END GENERATED VERDICT LISTS -->

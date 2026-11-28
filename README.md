@@ -8,7 +8,7 @@ A **batch** is one test build of FilmCraft with a group of pull requests merged 
 
 Once the required test target builds, each PR gets a targeted runtime check for the behavior it changes. We run FilmCraft CLI commands against controlled projects and media, then check the resulting edits, output files or errors. Where needed, headless UI tests drive controls or focused Rust tests check behavior such as caption placement. The last column shows what happened on each build.
 
-- **Works in batch** means the baseline showed the expected old behavior and the combined build showed the intended behavior in the listed checks.
+- **Works in batch** means the baseline showed the expected old behavior and the combined build showed the intended behavior in the listed checks. For a test-only PR, the row can record that the added regression check passed on both builds.
 - **Fails in batch** means a required test target failed to build or a valid runtime check showed that the intended behavior failed in the combined build.
 - **Inconclusive** means the check could not establish a reliable verdict.
 
@@ -30,6 +30,7 @@ We group PRs by related behavior or shared test setup and size each batch by how
 | [46–50](batches-46-50.md) | 7 | 7 | 0 | 0 |
 | [51–55](batches-51-55.md) | 19 | 18 | 1 | 0 |
 | [56–60](batches-56-60.md) | 27 | 24 | 1 | 2 |
+| [61–65](batches-61-65.md) | 25 | 20 | 4 | 1 |
 
 Each linked report explains the method and verdicts and contains the evidence for every listed PR. Use the results to prioritize merge review for the tested commits and scenarios.
 

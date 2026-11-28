@@ -50,7 +50,8 @@ The three verdict counts add up to **PRs tested**. Each tested PR counts once pe
 
 ## Visual evidence
 
-- **Batch 04, #5327.** FilmCraft exported the same EXIF-tagged overlay sideways on main and upright in the combined build. The combined frame matched the upright reference byte for byte. [Main export](images/batch-04/5327/main.png) · [Combined export](images/batch-04/5327/combined.png)
+- **Batch 03, #5142.** These are the archived fixture PNGs selected by each recorded CLI probe. Main selected the uppercase-extension sibling. The combined build opened the exact lowercase path. Both probes reported the same missing sequence frame. [Main selected shot01.PNG (24 × 24)](images/batch-03/5142/main-selected.png) · [Batch selected shot01.png (16 × 16)](images/batch-03/5142/batch-selected.png)
+- **Batch 04, #5327.** FilmCraft exported the same EXIF-tagged overlay sideways on main and upright in the combined build. The combined frame matched the upright reference byte for byte. [Main export](images/batch-04/5327/main.png) · [Combined export](images/batch-04/5327/combined.png) · [Upright reference](images/batch-04/5327/upright-reference.png)
 
 ## Local merge notes
 

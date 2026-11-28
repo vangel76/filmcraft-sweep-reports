@@ -53,6 +53,11 @@ The three verdict counts add up to **PRs tested**. Each tested PR counts once pe
 | [#5336](https://github.com/storytold/filmcraft/pull/5336) | `43b47c83cfcafdec86d4a8cf6a658eaa6146e03f` | 68 | Works in batch | Main fell back to English for Center at Cut. The combined Turkish catalog resolved that label, Replace File, and the Previous template with its name substituted. |
 | [#5347](https://github.com/storytold/filmcraft/pull/5347) | `f430353b2a297d6895134a6b07d1b20305aed3f5` | 67 | Works in batch | Main rejected a checked relink and saved a forced relink as a 5-second still. The combined CLI saved both relocated image sequences as three frames at their original 25 fps, using the selected replacement start file. |
 
+## Visual evidence
+
+- **Batch 67, #5026.** These frames were decoded from the WebM edit exported during a replay with the original Release executables. Both builds produced the same two PNGs and passed the audio and picture checks. [Frame 24](images/batch-67/5026/before-flash.png) · [Flash at frame 25](images/batch-67/5026/flash.png)
+- **Batch 67, #5028.** These frames were decoded from the edit of the healthy MP4 exported during a replay with the original Release executables. Both builds produced the same two PNGs and passed the audio and picture checks. [Frame 58](images/batch-67/5028/before-flash.png) · [Flash at frame 59](images/batch-67/5028/flash.png)
+
 ## Local merge notes
 
 - **Batch 66.** Git merged all five PRs automatically. The #4017 error affected the integration target. The Release library target built successfully with all five PRs and ran the other four checks.

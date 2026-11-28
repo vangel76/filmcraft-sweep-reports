@@ -19,6 +19,7 @@ The three verdict counts add up to **PRs tested**. Each tested PR counts once pe
 | [01–05](batches-01-05.md) | 21 | 21 | 0 | 0 |
 | [06–10](batches-06-10.md) | 18 | 18 | 0 | 0 |
 | [11–15](batches-11-15.md) | 15 | 15 | 0 | 0 |
+| [16–20](batches-16-20.md) | 13 | 12 | 1 | 0 |
 
 Each linked report explains the method and verdicts and contains the evidence for every listed PR. Use the results to prioritize merge review for the tested commits and scenarios.
 

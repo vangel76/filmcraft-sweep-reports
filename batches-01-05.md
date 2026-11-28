@@ -48,6 +48,10 @@ The three verdict counts add up to **PRs tested**. Each tested PR counts once pe
 | [#5300](https://github.com/storytold/filmcraft/pull/5300) | `0af3bde1dfcb9e95c682e9bf0251cffc725eb3c4` | 05 | Works in batch | Headless UI across supported languages: on main, the German Send to Queue label measured 159 px in a 122 px button. Both buttons fit all the labels in the batch. |
 | [#5327](https://github.com/storytold/filmcraft/pull/5327) | `f0ddbfca4d07918e734e587bef2eee51d2933b0e` | 04 | Works in batch | The CLI exported one frame with each of three overlays. On main, the EXIF Orientation 6 image matched the untagged sideways image. In the batch, its output PNG matched the pre-rotated upright reference byte for byte. |
 
+## Visual evidence
+
+- **Batch 04, #5327.** FilmCraft exported the same EXIF-tagged overlay sideways on main and upright in the combined build. The combined frame matched the upright reference byte for byte. [Main export](images/batch-04/5327/main.png) · [Combined export](images/batch-04/5327/combined.png)
+
 ## Local merge notes
 
 - **Batch 05.** Merging #5248 and #5235 encountered overlapping test additions in `crates/ui-egui/tests/it/project_panel_ui.rs`. Each resolution kept the tests from both sides.

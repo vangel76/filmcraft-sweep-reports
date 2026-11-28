@@ -35,6 +35,7 @@ We group PRs by related behavior or shared test setup and size each batch by how
 | [71–75](batches-71-75.md) | 30 | 25 | 2 | 3 |
 | [76–80](batches-76-80.md) | 25 | 19 | 5 | 1 |
 | [81–85](batches-81-85.md) | 25 | 21 | 4 | 0 |
+| [86–90](batches-86-90.md) | 25 | 15 | 5 | 5 |
 
 Each linked report explains the method and verdicts and contains the evidence for every listed PR. Use the results to prioritize merge review for the tested commits and scenarios.
 
@@ -74,6 +75,11 @@ We reran the four checks from Batch 13 with the baseline `main` executable in bo
 - [#4936](https://github.com/storytold/filmcraft/pull/4936) · The original Release UI library failed to compile because two implementations defined FilmcraftApp::set_mode. Both source files are identical in the standalone merge. [Batch 82](batches-81-85.md#pr-verdicts)
 - [#3745](https://github.com/storytold/filmcraft/pull/3745) · The original Release engine target could not compile because the importer expected the old marker-color type and omitted three fields in the current Marker structure. The standalone merge produced the same importer source. [Batch 83](batches-81-85.md#pr-verdicts)
 - [#4579](https://github.com/storytold/filmcraft/pull/4579) · The original Release integration test failed to compile because a merged automation helper used Value without importing it. After qualifying that type in the local fixture, the combined test showed a duration-sized preview during the drag. The paired baseline did not expose the preview element during the drag. [Batch 84](batches-81-85.md#pr-verdicts)
+- [#1574](https://github.com/storytold/filmcraft/pull/1574) · The same Premiere-style nested XML landed at (0, 0) in both builds, rather than using the frame centre like the otherwise equivalent media clip. [Batch 87](batches-86-90.md#pr-verdicts)
+- [#1848](https://github.com/storytold/filmcraft/pull/1848) · Both builds skipped four clips whose edges came from neighbouring dissolves. Both also dropped three of the expected dissolves in the six-take fixture. [Batch 87](batches-86-90.md#pr-verdicts)
+- [#2429](https://github.com/storytold/filmcraft/pull/2429) · Both imports took a 50% clip from source frame 408 rather than 204. After the test helper was adapted to the current clip range API, the candidate export still wrote the wrong frame-based in/out range. [Batch 87](batches-86-90.md#pr-verdicts)
+- [#2455](https://github.com/storytold/filmcraft/pull/2455) · The initial target failed to compile because the title importer called the old adjustments signature. The adapted replay compiled but neither main nor the replay produced the V2 connected title in the paired import fixture. [Batch 87](batches-86-90.md#pr-verdicts)
+- [#3972](https://github.com/storytold/filmcraft/pull/3972) · Both builds rejected the advertised captions.copyStyle and captions.pasteStyle commands as unknown. The untouched track kept 54-point SemiBold after the attempted paste from a 70-point Bold track. The tested PR tree only adds a timeline snap test in the merged diff. [Batch 88](batches-86-90.md#pr-verdicts)
 
 ## Inconclusive PRs
 
@@ -85,5 +91,10 @@ We reran the four checks from Batch 13 with the baseline `main` executable in bo
 - [#4071](https://github.com/storytold/filmcraft/pull/4071) · Both CPU renderer builds mapped the two vertical wheel offsets to the expected colors. The paired check did not drive a pointer drag, so it did not establish the UI change. [Batch 72](batches-71-75.md#pr-verdicts)
 - [#4604](https://github.com/storytold/filmcraft/pull/4604) · Both builds keyed all six hue samples at 360° and excluded cyan in the tested 180° mask. The result did not establish the change to the accepted control range. [Batch 75](batches-71-75.md#pr-verdicts)
 - [#2497](https://github.com/storytold/filmcraft/pull/2497) · With audio output disabled, both builds started Source playback for the selected demo sequence. The standalone merge of this PR produced the same tree as main. [Batch 77](batches-76-80.md#pr-verdicts)
+- [#3969](https://github.com/storytold/filmcraft/pull/3969) · Both builds set Bold Italic using captions.setStyle and returned the same style after Save As and reopen. The tested branch adds style round-trip assertions, and the paired runtime fixture could not establish a change to font-style selection. [Batch 88](batches-86-90.md#pr-verdicts)
+- [#1607](https://github.com/storytold/filmcraft/pull/1607) · All eight JPEG EXIF orientations and the RGB TIFF orientation fixture passed on both Release builds. The local merge retained the pinned shared orientation path, and this fixture could not attribute additional behavior to the PR. [Batch 89](batches-86-90.md#pr-verdicts)
+- [#4608](https://github.com/storytold/filmcraft/pull/4608) · The oriented YCbCr TIFF fixture produced the asserted dimensions and color samples on both Release builds. The local merge retained the shared TIFF adapter and these inputs showed no PR-specific change. [Batch 89](batches-86-90.md#pr-verdicts)
+- [#1978](https://github.com/storytold/filmcraft/pull/1978) · Both builds matched the scalar reverb reference bit for bit across 1, 2, 3 and 6 channels, automation and the tail. This establishes the checked output parity. Mixer throughput was not measured. [Batch 90](batches-86-90.md#pr-verdicts)
+- [#2187](https://github.com/storytold/filmcraft/pull/2187) · The same neutral beat-grid shortening reached the target within one beat and kept the complete closing phrase on both builds. The candidate also validated the resulting edit was playable. This fixture did not distinguish the newer phrase-aware scoring. [Batch 90](batches-86-90.md#pr-verdicts)
 
 <!-- END GENERATED VERDICT LISTS -->

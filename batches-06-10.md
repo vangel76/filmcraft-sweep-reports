@@ -4,10 +4,10 @@
 
 A **batch** is one test build of FilmCraft with a group of pull requests merged locally into a fixed `main` commit. The **baseline** is that same `main` commit. Both builds use Cargo's Release profile with `--locked` on Linux. Each PR row names its exact tested commit and the batch that contains it.
 
-Each PR gets a targeted runtime check for the behavior it changes. We run FilmCraft CLI commands against controlled projects and media, then check the resulting edits, output files or errors. Where needed, headless UI tests drive controls or focused Rust tests check behavior such as caption placement. The last column shows what happened on each build.
+Once the required test target builds, each PR gets a targeted runtime check for the behavior it changes. We run FilmCraft CLI commands against controlled projects and media, then check the resulting edits, output files or errors. Where needed, headless UI tests drive controls or focused Rust tests check behavior such as caption placement. The last column shows what happened on each build.
 
 - **Works in batch** means the baseline showed the expected old behavior and the combined build showed the intended behavior in the listed checks.
-- **Fails in batch** means a valid check showed that the intended behavior failed in the combined build.
+- **Fails in batch** means a required test target failed to build or a valid runtime check showed that the intended behavior failed in the combined build.
 - **Inconclusive** means the check could not establish a reliable verdict.
 
 The three verdict counts add up to **PRs tested**. Each tested PR counts once per batch. Use the verdicts to prioritize merge review for the tested commits. Their scope is the listed scenarios on Linux with those PRs combined. Standalone PR behavior, other platforms and release packaging require separate evidence.

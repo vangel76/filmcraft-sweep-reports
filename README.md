@@ -14,6 +14,8 @@ Once the required test target builds, each PR gets a targeted runtime check for 
 
 The three verdict counts add up to **PRs tested**. Each tested PR counts once per batch. Use the verdicts to prioritize merge review for the tested commits. Their scope is the listed scenarios on Linux with those PRs combined. Standalone PR behavior, other platforms and release packaging require separate evidence.
 
+We group PRs by related behavior or shared test setup and size each batch by how many PRs can share one Release build while still giving every PR its own targeted check.
+
 | Batches | PRs tested | Works in batch | Fails in batch | Inconclusive |
 | --- | ---: | ---: | ---: | ---: |
 | [01–05](batches-01-05.md) | 21 | 21 | 0 | 0 |

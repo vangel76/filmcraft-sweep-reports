@@ -21,6 +21,8 @@ Targeted runtime comparisons of FilmCraft pull requests on Linux, from Batch 101
 | [146–150](batches-146-150.md) | 6 | 6 | 0 | 0 |
 | [151–155](batches-151-155.md) | 7 | 5 | 0 | 2 |
 | [156–160](batches-156-160.md) | 5 | 4 | 1 | 0 |
+| [161–165](batches-161-165.md) | 7 | 7 | 0 | 0 |
+| [166–170](batches-166-170.md) | 5 | 4 | 0 | 1 |
 
 <!-- BEGIN GENERATED VERDICT LISTS -->
 
@@ -49,5 +51,6 @@ Targeted runtime comparisons of FilmCraft pull requests on Linux, from Batch 101
 - [#4769](https://github.com/storytold/filmcraft/pull/4769) · Both independently rebuilt locked Release UIs moved the Out edges of two selected clips by the same amount and restored both in one Undo. The paired gesture did not separate the batch from pinned main. [Batch 136](batches-136-140.md#pr-verdicts)
 - [#3593](https://github.com/storytold/filmcraft/pull/3593) · Both Release builds sent the generated local PNG to the mocked OS opener for Edit Original and Reveal. Both rejected the local notes.txt item before the opener. This use case preserved the existing behavior and showed no observable difference. [Batch 153](batches-151-155.md#pr-verdicts)
 - [#2268](https://github.com/storytold/filmcraft/pull/2268) · Both builds wrote the queued and retried WAV bytes for the original project even after switching to a project with different audio and after closing it. Combined also passed its new reader-release and media-pool isolation checks. The paired output did not distinguish the two builds on this scenario. [Batch 154](batches-151-155.md#pr-verdicts)
+- [#3825](https://github.com/storytold/filmcraft/pull/3825) · Main still indicated the stalled device clock after eight fixture steps. Combined had switched away from it but had advanced no farther than the test’s 0.5-second threshold. Neither run reached the Source reopen check. Combined passed both Program controls, preserving playback with an always-stalled device and keeping the hardware clock for a working one. [Batch 169](batches-166-170.md#pr-verdicts)
 
 <!-- END GENERATED VERDICT LISTS -->

@@ -1,0 +1,38 @@
+# FilmCraft sweeps 156–160
+
+- **Works in batch** means the paired checks confirmed the intended behavior.
+- **Fails in batch** means the combined build failed to compile or failed a targeted runtime check.
+- **Inconclusive** means the available evidence did not establish a verdict.
+
+## Tested builds
+
+| Batch | Area | Baseline commit | Combined commit | PRs tested | Works | Fails | Inconclusive |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| 156 | Native saved window geometry | `99073f6e407140f9da3850a7d376de7d44d14a18` | `0bddda8adcc413baeaaaeb8e2d3f7cd9e1723bef` | 1 | 1 | 0 | 0 |
+| 157 | Portable software codec capabilities | `99073f6e407140f9da3850a7d376de7d44d14a18` | `bd92f1c6019f0c0ff46f0689260f293d46525e96` | 1 | 1 | 0 | 0 |
+| 158 | Lumetri curve eyedropper | `99073f6e407140f9da3850a7d376de7d44d14a18` | `c34d91bcd91e8cf93735df749cb2c680e6f0bf9b` | 1 | 1 | 0 | 0 |
+| 159 | CPU transparent cross-dissolve | `99073f6e407140f9da3850a7d376de7d44d14a18` | `4659bd35b40102ce4673af2755f1ecc49d351a86` | 1 | 0 | 1 | 0 |
+| 160 | Shift-drag ripple rate stretch | `99073f6e407140f9da3850a7d376de7d44d14a18` | `6e7a835154a8205b739478622ca8b5ff877bc73a` | 1 | 1 | 0 | 0 |
+
+## PR verdicts
+
+| PR | Tested head | Batch | Verdict | Baseline and batch observations | Images |
+| --- | --- | --- | --- | --- | --- |
+| [#1771](https://github.com/storytold/filmcraft/pull/1771) | `27574690b5ef6c1916e0ac74acfa0d110fe1a3df` | 158 | Works in batch | Main had no Luma curve eyedropper. In the batch, the normal Program Monitor click registered the ungraded input at 0.9505 even when the curve mapped it to 0.6654. The inserted point had those input and output coordinates. The other two checks preserved the identity endpoints and kept the eyedropper clear of all channel buttons in a 104-point panel. | <a href="images/batch-158/1771/curve-eyedropper-input.png" title="Batch curve eyedropper"><img src="images/batch-158/1771/curve-eyedropper-input.png" alt="Batch curve eyedropper" width="110"></a><br>The batch eyedropper samples the input picture in working color space and places the corresponding point on the Lumetri curve. |
+| [#2525](https://github.com/storytold/filmcraft/pull/2525) | `a42f9b2e55d5c14652b4c3d6625891961ba7a9f1` | 159 | Fails in batch | The submitted locked Release render test target failed to compile with four errors. After adapting only those fixtures, the batch used a transition step and passed both CPU pixel checks. At the midpoint, main's samples for the two scaled clips were [1.0, 0.0, 0.0, 1.0]/[0.0, 0.0, 0.5, 0.5]; the batch gave [0.5, 0.0, 0.0, 0.5]/[0.0, 0.0, 0.5, 0.5]. The translucent matte center changed from [0.7509804, 0.0, 0.24901961, 1.0] to [0.5, 0.0, 0.24901961, 0.7490196]. The first clip's red and alpha both reached 0.5, and the second clip kept the expected premultiplied blue. | <a href="images/batch-159/2525/main-scaled.png" title="Pinned main scaled clips"><img src="images/batch-159/2525/main-scaled.png" alt="Pinned main scaled clips" width="110"></a> <a href="images/batch-159/2525/batch-scaled.png" title="Batch scaled clips"><img src="images/batch-159/2525/batch-scaled.png" alt="Batch scaled clips" width="110"></a> <a href="images/batch-159/2525/main-matte.png" title="Pinned main translucent matte"><img src="images/batch-159/2525/main-matte.png" alt="Pinned main translucent matte" width="110"></a> <a href="images/batch-159/2525/batch-matte.png" title="Batch translucent matte"><img src="images/batch-159/2525/batch-matte.png" alt="Batch translucent matte" width="110"></a><br>At the CPU transition midpoint, the outgoing clip fades in the batch. The paired renders show the scaled-clip and translucent-matte cases after a test-only fixture adaptation. |
+| [#2604](https://github.com/storytold/filmcraft/pull/2604) | `a82dfc98bcb1df26fe7fcba13dda1b1542e9d0c7` | 157 | Works in batch | Both builds reported a built-in H.264 encoder and no built-in HEVC or AV1 encoder. Combined produced and round-tripped six valid portable records, with three software decoder entries and three encoder entries. Registration of simulated HEVC and AV1 hardware did not change the software capability results. |  |
+| [#3228](https://github.com/storytold/filmcraft/pull/3228) | `ad88aa51bdc5fef3394a94f48686c48860a71035` | 160 | Works in batch | Releasing Shift after the press left a 15-frame gap on main. On combined the following clip stayed attached to the outgoing edge in both drag directions. Source ranges and the locked audio track stayed fixed, and one Undo restored the project. Ordinary Out and Shift In drags passed on both. Combined also preserved the Alt-linked audio exception and updated markers and transition previews before release. |  |
+| [#5057](https://github.com/storytold/filmcraft/pull/5057) | `da4ed2825a95600058eefcbcdb991f6c5783ba1f` | 156 | Works in batch | With the same saved 1270 × 710 rectangle at (120, 85), main built an interactive viewport at the default 1600 × 980 with no position. The batch supplied 1270 × 710 and (120, 85) for the interactive viewport and kept the 1600 × 980 default for the agent. The Nightly argument control passed in both builds and the batch's display-scaling test also passed. |  |
+
+## Local merge notes
+
+- **Batch 156.** The native-entry merge retained main's Nightly launch arguments, product naming, UI runtime setup and session notices alongside the PR's geometry reader, viewport and app-creation arguments. The lockfile retained main's xcap record and added the PR's display-info dependencies.
+- **Batch 156.** A synthetic monitor and isolated profile were used by the native Release test binary. The viewport options are those passed to native creation. The check did not open a desktop window or test compositor placement.
+- **Batch 157.** #2604 resolved the conflict in export/src/lib.rs by exposing capabilities and preserving the current removal of the standalone deflate module. Main and combined used the same test-only encoder registry query.
+- **Batch 158.** Local conflicts in crates/ui-egui/src/frames.rs and crates/ui-egui/src/panels/monitor.rs were resolved by retaining main’s per-view frame scheduling and Escape handling and adding the PR’s independent working-space job and cleanup. The PR’s fixture initializes its native view field in the current struct.
+- **Batch 158.** Both locked Linux Release headless desktop builds ran the same three control-channel tests. The picture oracle covers SDR luma sampling, channel-button spacing and identity-curve behavior.
+- **Batch 159.** The render planner conflict was resolved by retaining main's scene-based adjustment handling, guarded layer conversion and plan budgets, and sending the PR's transparent transition to the same transition-step method used by Push.
+- **Batch 159.** The submitted candidate Release test build failed at two copied media constructors and two calls to the current plan API. A fixture-only update wrapped MediaClip in Box and supplied DeviceCaps to both roles so the CPU outputs could also be measured.
+- **Batch 159.** The unchanged opaque cross-dissolve and planner-versus-reference checks each passed on both builds. The PNGs are mid-transition renders over black; the test output separately measured the underlying premultiplied alpha.
+- **Batch 160.** The local merge retained the current timeline imports and test harness, added the submitted Arc import and modifier-aware drag fixture, and kept both README sections. Conflicts were in timeline/interact.rs, the UI README, perf_ui.rs and timeline_trim_ui.rs.
+- **Batch 160.** The same Shift drag and ordinary-trim control ran on pinned main and combined. The candidate additionally exercised the Alt unlinking and live ruler/transition previews.

@@ -20,6 +20,7 @@ Targeted runtime comparisons of FilmCraft pull requests on Linux, from Batch 101
 | [141–145](batches-141-145.md) | 8 | 6 | 2 | 0 |
 | [146–150](batches-146-150.md) | 6 | 6 | 0 | 0 |
 | [151–155](batches-151-155.md) | 7 | 5 | 0 | 2 |
+| [156–160](batches-156-160.md) | 5 | 4 | 1 | 0 |
 
 <!-- BEGIN GENERATED VERDICT LISTS -->
 
@@ -40,6 +41,7 @@ Targeted runtime comparisons of FilmCraft pull requests on Linux, from Batch 101
 - [#1631](https://github.com/storytold/filmcraft/pull/1631) · The submitted TrackItem test initializer is missing maintain_pitch, which stopped the locked Release UI test build with E0063. With that test fixture adapted, the batch painted positive peaks above the center line and negative peaks below it. Main drew both upward from the bottom, which stayed available in the batch’s rectified mode. [Batch 136](batches-136-140.md#pr-verdicts)
 - [#3766](https://github.com/storytold/filmcraft/pull/3766) · The required locked Release GUI target failed with E0425 in panels.rs. The exact PR adds a call to dragging(ctx), a helper main removed. The call is outside the resolved conflicts. Both CLIs still passed mixed placement, one Undo and incompatible-stream rejection. Main displayed both generated Project rows without order badges. [Batch 144](batches-141-145.md#pr-verdicts)
 - [#4766](https://github.com/storytold/filmcraft/pull/4766) · The submitted tabbed-monitor test imported removed SplitAxis/SplitSize and private Layout/Node types, which blocked the locked Release UI integration target. With a test-only update, main lost Source transport when keyboard focus moved to Project. The batch kept Space on the visible Source at that step, but Source playback was still running after returning to the Timeline, bringing the Program tab forward and pressing Space. Existing export-preview transport passed in both roles. [Batch 145](batches-141-145.md#pr-verdicts)
+- [#2525](https://github.com/storytold/filmcraft/pull/2525) · The submitted locked Release render test target failed to compile with four errors. After adapting only those fixtures, the batch used a transition step and passed both CPU pixel checks. At the midpoint, main's samples for the two scaled clips were [1.0, 0.0, 0.0, 1.0]/[0.0, 0.0, 0.5, 0.5]; the batch gave [0.5, 0.0, 0.0, 0.5]/[0.0, 0.0, 0.5, 0.5]. The translucent matte center changed from [0.7509804, 0.0, 0.24901961, 1.0] to [0.5, 0.0, 0.24901961, 0.7490196]. The first clip's red and alpha both reached 0.5, and the second clip kept the expected premultiplied blue. [Batch 159](batches-156-160.md#pr-verdicts)
 
 ## Inconclusive PRs
 

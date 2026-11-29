@@ -6,7 +6,7 @@ Targeted runtime comparisons of FilmCraft pull requests on Linux. Each report li
 
 A **batch** is one test build of FilmCraft with a group of pull requests merged locally into a fixed `main` commit. The **baseline** is that same `main` commit. Both builds use Cargo's Release profile with `--locked` on Linux. Each PR row names its exact tested commit and the batch that contains it.
 
-Once the required test target builds, each PR gets a targeted runtime check for the behavior it changes. We run FilmCraft CLI commands against controlled projects and media, then check the resulting edits, output files or errors. Where needed, headless UI tests drive controls or focused Rust tests check behavior such as caption placement. The last column shows what happened on each build.
+Once the required test target builds, each PR gets a targeted runtime check for the behavior it changes. We run FilmCraft CLI commands against controlled projects and media, then check the resulting edits, output files or errors. Where needed, headless UI tests drive controls or focused Rust tests check behavior such as caption placement. Each batch report records both builds in the **Baseline and batch observations** column.
 
 - **Works in batch** means the baseline showed the expected old behavior and the combined build showed the intended behavior in the listed checks. For a test-only PR, the row can record that the added regression check passed on both builds.
 - **Fails in batch** means a required test target failed to build or a valid runtime check showed that the intended behavior failed in the combined build.
@@ -38,6 +38,7 @@ We group PRs by related behavior or shared test setup and size each batch by how
 | [86–90](batches-86-90.md) | 25 | 15 | 5 | 5 |
 | [91–95](batches-91-95.md) | 25 | 19 | 3 | 3 |
 | [96–100](batches-96-100.md) | 26 | 20 | 5 | 1 |
+| [101–105](batches-101-105.md) | 26 | 25 | 1 | 0 |
 
 Each linked report explains the method and verdicts and contains the evidence for every listed PR. Use the results to prioritize merge review for the tested commits and scenarios.
 
@@ -90,6 +91,7 @@ We reran the four checks from Batch 13 with the baseline `main` executable in bo
 - [#3848](https://github.com/storytold/filmcraft/pull/3848) · The submitted branch puts two command IDs joined by a pipe into one Turkish menu macro registration. The original Release build rejected the extra token. Main resolved ar-SA to English, and the submitted Arabic UI could not be exercised. [Batch 97](batches-96-100.md#pr-verdicts)
 - [#2420](https://github.com/storytold/filmcraft/pull/2420) · The unmodified Release test target failed because the PR constructs MediaClip by value where ItemKind::Media now expects a box. After adapting that test fixture, the unchanged proxy code returned exact original samples and channel order for all eight channels. Main returned the two proxy channels instead. [Batch 100](batches-96-100.md#pr-verdicts)
 - [#3759](https://github.com/storytold/filmcraft/pull/3759) · The original batch failed to compile because the silence-removal CommandSpec initializer lacks the required named field. Main rejected audio.removeSilence as unknown. The preview, cut and undo scenario could not run on the submitted PR. [Batch 100](batches-96-100.md#pr-verdicts)
+- [#4339](https://github.com/storytold/filmcraft/pull/4339) · Both CLI builds exported six DNxHR video frames, confirmed by ffprobe. Both replies named the encoder as software. The combined CLI reply still omitted the promised machine-readable encoder_id and matched the baseline on this field. [Batch 102](batches-101-105.md#pr-verdicts)
 
 ## Inconclusive PRs
 

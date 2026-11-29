@@ -19,6 +19,7 @@ Targeted runtime comparisons of FilmCraft pull requests on Linux, from Batch 101
 | [136–140](batches-136-140.md) | 11 | 9 | 1 | 1 |
 | [141–145](batches-141-145.md) | 8 | 6 | 2 | 0 |
 | [146–150](batches-146-150.md) | 6 | 6 | 0 | 0 |
+| [151–155](batches-151-155.md) | 7 | 5 | 0 | 2 |
 
 <!-- BEGIN GENERATED VERDICT LISTS -->
 
@@ -44,5 +45,7 @@ Targeted runtime comparisons of FilmCraft pull requests on Linux, from Batch 101
 
 - [#2518](https://github.com/storytold/filmcraft/pull/2518) · Three paired 24-track, 3-insert runs each measured 10 s of stereo audio on the same pinned logical core. Main took 0.817, 1.204, 1.105 CPU s and the batch took 1.027, 0.803, 1.046 CPU s. Median CPU time changed by -7.1%. The candidate matched the reference reverb samples bit for bit and kept live automation holds after the final keyframe. [Batch 110](batches-106-110.md#pr-verdicts)
 - [#4769](https://github.com/storytold/filmcraft/pull/4769) · Both independently rebuilt locked Release UIs moved the Out edges of two selected clips by the same amount and restored both in one Undo. The paired gesture did not separate the batch from pinned main. [Batch 136](batches-136-140.md#pr-verdicts)
+- [#3593](https://github.com/storytold/filmcraft/pull/3593) · Both Release builds sent the generated local PNG to the mocked OS opener for Edit Original and Reveal. Both rejected the local notes.txt item before the opener. This use case preserved the existing behavior and showed no observable difference. [Batch 153](batches-151-155.md#pr-verdicts)
+- [#2268](https://github.com/storytold/filmcraft/pull/2268) · Both builds wrote the queued and retried WAV bytes for the original project even after switching to a project with different audio and after closing it. Combined also passed its new reader-release and media-pool isolation checks. The paired output did not distinguish the two builds on this scenario. [Batch 154](batches-151-155.md#pr-verdicts)
 
 <!-- END GENERATED VERDICT LISTS -->

@@ -13,6 +13,7 @@ Targeted runtime comparisons of FilmCraft pull requests on Linux, from Batch 101
 | [106–110](batches-106-110.md) | 13 | 6 | 6 | 1 |
 | [111–115](batches-111-115.md) | 11 | 9 | 2 | 0 |
 | [116–120](batches-116-120.md) | 5 | 4 | 1 | 0 |
+| [121–125](batches-121-125.md) | 14 | 14 | 0 | 0 |
 
 <!-- BEGIN GENERATED VERDICT LISTS -->
 

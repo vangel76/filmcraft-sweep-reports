@@ -12,6 +12,7 @@ Targeted runtime comparisons of FilmCraft pull requests on Linux, from Batch 101
 | [101–105](batches-101-105.md) | 26 | 25 | 1 | 0 |
 | [106–110](batches-106-110.md) | 13 | 6 | 6 | 1 |
 | [111–115](batches-111-115.md) | 11 | 9 | 2 | 0 |
+| [116–120](batches-116-120.md) | 5 | 4 | 1 | 0 |
 
 <!-- BEGIN GENERATED VERDICT LISTS -->
 
@@ -26,6 +27,7 @@ Targeted runtime comparisons of FilmCraft pull requests on Linux, from Batch 101
 - [#4366](https://github.com/storytold/filmcraft/pull/4366) · The required locked Release UI build failed with E0023. The PR’s one-field Target::SequencePlan match conflicts with main’s two-field variant. A separate Git merge-tree containing only #4366 reproduced the exact source mismatch. [Batch 110](batches-106-110.md#pr-verdicts)
 - [#5357](https://github.com/storytold/filmcraft/pull/5357) · The isolated PR failed to build the locked Release CLI. Both fonts.rs:281 and layout.rs:352 in filmcraft-text pass a skrifa FontRef from read-fonts 0.44.0 into harfrust APIs that expect read-fonts 0.43.3, producing E0308. Pinned main's CLI completed the planned MCP sequence roundtrip and decoded 28,800 non-silent samples from a generated MP3. The candidate could not reach either runtime probe. [Batch 114](batches-111-115.md#pr-verdicts)
 - [#3018](https://github.com/storytold/filmcraft/pull/3018) · Main’s live Create Captions menu immediately created one track. The combined UI Release build failed with E0433 at crates/ui-egui/src/panels/caption_dialog.rs:107 because craft_ui::ComboBox is unavailable, so runtime dialog checks could not run. [Batch 115](batches-111-115.md#pr-verdicts)
+- [#5367](https://github.com/storytold/filmcraft/pull/5367) · Main lacked the frame-size commands and exported 1920 × 1080. The combined draft listed five presets and rendered distinct Fit and Fill 1080 × 1920 frames. It rejected 4 × 4 without changing output, and Undo restored the original pixels. Both resize replies incorrectly reported scaled: 0 because the underlying command returns a clips array. The runtime assertion on the transformed clip count failed. [Batch 118](batches-116-120.md#pr-verdicts)
 
 ## Inconclusive PRs
 

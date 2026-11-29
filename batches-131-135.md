@@ -1,0 +1,43 @@
+# FilmCraft sweeps 131–135
+
+- **Works in batch** means the paired checks confirmed the intended behavior.
+- **Fails in batch** means the combined build failed to compile or failed a targeted runtime check.
+- **Inconclusive** means the available evidence did not establish a verdict.
+
+## Tested builds
+
+| Batch | Area | Baseline commit | Combined commit | PRs tested | Works | Fails | Inconclusive |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| 131 | Sequence preference and focused Project editing | `99073f6e407140f9da3850a7d376de7d44d14a18` | `c9efb5339198c332250faf3ea888e4a8b438c405` | 2 | 2 | 0 | 0 |
+| 132 | Embedded AAF and OMF audio reimport | `99073f6e407140f9da3850a7d376de7d44d14a18` | `54516f3153bd9f521b3f72f38988d50495255dd7` | 1 | 1 | 0 | 0 |
+| 133 | System fonts and CPU sphere reframe | `99073f6e407140f9da3850a7d376de7d44d14a18` | `246d73acba6e062f822d080ca326561e9cb98164` | 2 | 2 | 0 | 0 |
+| 134 | Track-height gestures, snapping and overwrite trim | `99073f6e407140f9da3850a7d376de7d44d14a18` | `5ea2b1627e3c17cd051ad398b83a0c99b6581420` | 2 | 1 | 1 | 0 |
+| 135 | Transcript Select All and Copy | `99073f6e407140f9da3850a7d376de7d44d14a18` | `cb9119281f1fa62e00199ac6a040fa6a3e54b93a` | 1 | 1 | 0 | 0 |
+
+## PR verdicts
+
+| PR | Tested head | Batch | Verdict | Baseline and batch observations | Images |
+| --- | --- | --- | --- | --- | --- |
+| [#1478](https://github.com/storytold/filmcraft/pull/1478) | `e2e76070cd2e44c6266e329631da49c973b5097c` | 133 | Works in batch | Both Linux Release builds rendered the same Arabic title without preloading a system font. Main produced 12 missing glyphs out of 13. The batch drew the text with all 13 glyphs. Separate checks confirmed that format characters skipped the system-font probe and that each fixture font file was read once. | <a href="images/batch-133/1478/main.png" title="Pinned main missing glyphs"><img src="images/batch-133/1478/main.png" alt="Pinned main missing glyphs" width="110"></a> <a href="images/batch-133/1478/batch.png" title="Batch Arabic title"><img src="images/batch-133/1478/batch.png" alt="Batch Arabic title" width="110"></a><br>The same Arabic title renders with 12 missing glyphs on main and no missing glyphs in the batch. |
+| [#2406](https://github.com/storytold/filmcraft/pull/2406) | `45ebb5efbcd5d4a2395ce4296b07c934046ed40f` | 134 | Fails in batch | The exact submitted Release integration test failed with E0425 because Value lacked an import. With only that test import added, the wheel case ran. Main kept video and audio heights at 60/60. Combined resized video alone with Option and both with Shift, scrolled audio vertically with Cmd, and preserved timeline zoom and sideways scroll in the clip region. |  |
+| [#2740](https://github.com/storytold/filmcraft/pull/2740) | `5b4b482e5b0e6bb7a551b6ff0edeab603c3c6fc0` | 132 | Works in batch | For both AAF and OMF, main made two byte-identical extracted WAVs when importing twice into one project. The combined CLI kept one extraction. Importing into an independent project then made one new extraction, preserved the original file, and all WAVs had the same SHA-256 and 48,000 mono frames at 48 kHz. |  |
+| [#2889](https://github.com/storytold/filmcraft/pull/2889) | `e26ee24faeb8f8fcbade7b7119a1d5aff6d72d2d` | 131 | Works in batch | Main rejected general.preferredSequenceFps and opened New Sequence at 24000/1001. Combined accepted and read back 29.97, initialized the dialog at 30000/1001, respected an explicit 48 fps command and kept the preferred default for the next dialog. The General Settings automation check also passed. |  |
+| [#3477](https://github.com/storytold/filmcraft/pull/3477) | `30bb4f7328dd743fcac60c888b90277ee70d0018` | 131 | Works in batch | Main left the Project item count at 12 after focused Copy and Paste. Combined raised it to 13, with a new selected item. Focused Clear removed that duplicate, preserving the source item, Timeline selection and complete active sequence. |  |
+| [#4764](https://github.com/storytold/filmcraft/pull/4764) | `841dbacbf11ad3e5b78cfd3bfc37a45dbc17b877` | 134 | Works in batch | Main failed to bypass snapping while Option was held, clamped the video trim to the old cut, and kept the covered caption. Combined passed all three changed outcomes. Both preserved regular snapping, free drag and clamped trim with Option. The verified build includes the independent #2406 test import adjustment. |  |
+| [#5195](https://github.com/storytold/filmcraft/pull/5195) | `d5eeb6cef285d15d3c46037332e26018679ce0ed` | 133 | Works in batch | Main had no Sphere Reframe effect. With the batch’s software renderer, a 90-degree pan put source column 15–17 at the center, field of view and distortion moved the expected samples, and a 1920 × 1080 output window left the surrounding bounds black. The same window survived frame reevaluation. |  |
+| [#5371](https://github.com/storytold/filmcraft/pull/5371) | `b72fae3fb79cb7b31b51a4b34da828d56182a381` | 135 | Works in batch | On main, Ctrl+A left only the clicked word selected and selected 14 timeline clips. The combined UI selected all four transcript words, copied the exact text “Hello um there friend.”, and supported the context menu. The test also verified transcript menu actions preserve timeline selection and timeline Select All leaves transcript selection clear. | <a href="images/batch-135/5371/select-all-main.png" title="Pinned main Ctrl+A"><img src="images/batch-135/5371/select-all-main.png" alt="Pinned main Ctrl+A" width="110"></a> <a href="images/batch-135/5371/select-all-batch.png" title="Batch transcript selection"><img src="images/batch-135/5371/select-all-batch.png" alt="Batch transcript selection" width="110"></a><br>With focus in the transcript, Ctrl+A selects the timeline clips on main. The batch selects all four words of the synthetic transcript and leaves the timeline clips alone. |
+
+## Local merge notes
+
+- **Batch 131.** #2889's conflicts in settings.rs, settings_tests.rs and sequence_settings.rs kept the current preferences and sequence-dialog structure. The submitted preference and its rate conversion were carried over with the existing bin destination.
+- **Batch 131.** #3477's menus.rs conflict kept Script synchronization, preview transport dispatch and the existing engine command checks. The submission's focused Project routing was applied in place. Both README additions were preserved.
+- **Batch 131.** The paired New Sequence case sets NTSC 29.97 and checks the dialog rate. It also checks the effect of an explicit 48 fps engine command in the candidate.
+- **Batch 132.** The sole local conflict was in engine/src/interchange.rs. The combined tree keeps main’s project-path absolutization and the PR’s independent lookup of reusable audio paths in the active project.
+- **Batch 132.** Both exact locked Release CLIs exported one deterministic 48 kHz mono tone as ordinary embedded AAF and OMF. The comparison imports each container twice into one project and once into a separate fresh project, inspecting the generated WAV headers and hashes independently.
+- **Batch 133.** The text merge kept the explicit path type used by main’s restricted font directory scanner and the PR’s font coverage-cache imports. The directory-symlink control passed on both locked Release text builds.
+- **Batch 133.** The Sphere Reframe merge retained main’s keyframe range validation alongside the added animation eligibility check. The verdict comes from software-rendered frames. GPU output and editor keyframe controls were outside the probe.
+- **Batch 133.** The Arabic title PNGs come from the FilmCraft text renderer's rasterization of the same phrase on both builds. The first candidate render test took 10.30 seconds on this host, including startup, the first installed-font lookup, and the artifact write.
+- **Batch 134.** #2406's timeline.rs conflict was resolved by moving its wheel handler to the current timeline/interact.rs. The exact submitted integration test had a missing serde_json::Value import. The original build failure and the import-only follow-up are recorded.
+- **Batch 134.** #4764's conflicts in timeline/interact.rs and timeline_captions.rs preserve current behavior for roll/slip gestures and Escape, with the requested Option snapping and overwrite paths applied to the compatible actions.
+- **Batch 135.** The PR merged cleanly into the pinned main. Both Linux Release results run the same real FilmCraftApp headless keyboard and pointer scenario over the bundled demo with four synthetic transcript words.
+- **Batch 135.** The baseline overlay adds the PR’s test and fixture. Both roles add the same diagnostic and optional screenshot at the Select All result.

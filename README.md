@@ -15,6 +15,7 @@ Targeted runtime comparisons of FilmCraft pull requests on Linux, from Batch 101
 | [116–120](batches-116-120.md) | 5 | 4 | 1 | 0 |
 | [121–125](batches-121-125.md) | 14 | 14 | 0 | 0 |
 | [126–130](batches-126-130.md) | 9 | 8 | 1 | 0 |
+| [131–135](batches-131-135.md) | 8 | 7 | 1 | 0 |
 
 <!-- BEGIN GENERATED VERDICT LISTS -->
 
@@ -31,6 +32,7 @@ Targeted runtime comparisons of FilmCraft pull requests on Linux, from Batch 101
 - [#3018](https://github.com/storytold/filmcraft/pull/3018) · Main’s live Create Captions menu immediately created one track. The combined UI Release build failed with E0433 at crates/ui-egui/src/panels/caption_dialog.rs:107 because craft_ui::ComboBox is unavailable, so runtime dialog checks could not run. [Batch 115](batches-111-115.md#pr-verdicts)
 - [#5367](https://github.com/storytold/filmcraft/pull/5367) · Main lacked the frame-size commands and exported 1920 × 1080. The combined draft listed five presets and rendered distinct Fit and Fill 1080 × 1920 frames. It rejected 4 × 4 without changing output, and Undo restored the original pixels. Both resize replies incorrectly reported scaled: 0 because the underlying command returns a clips array. The runtime assertion on the transformed clip count failed. [Batch 118](batches-116-120.md#pr-verdicts)
 - [#4148](https://github.com/storytold/filmcraft/pull/4148) · The submitted scene-detection test failed the locked Release engine build with E0063. Its ClipScenes fixture lacks unanalysed, which main already requires. After adding unanalysed=false in a test-only overlay, the headless proxy attached and the scene result split the clip in two with one source marker. The pending job was cancelled after reopening, and proxy queue ordering passed. Main left completed jobs pending. [Batch 127](batches-126-130.md#pr-verdicts)
+- [#2406](https://github.com/storytold/filmcraft/pull/2406) · The exact submitted Release integration test failed with E0425 because Value lacked an import. With only that test import added, the wheel case ran. Main kept video and audio heights at 60/60. Combined resized video alone with Option and both with Shift, scrolled audio vertically with Cmd, and preserved timeline zoom and sideways scroll in the clip region. [Batch 134](batches-131-135.md#pr-verdicts)
 
 ## Inconclusive PRs
 

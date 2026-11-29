@@ -30,6 +30,7 @@ Targeted runtime comparisons of FilmCraft pull requests on Linux, from Batch 101
 | [191–195](batches-191-195.md) | 5 | 5 | 0 | 0 |
 | [196–200](batches-196-200.md) | 5 | 5 | 0 | 0 |
 | [201–205](batches-201-205.md) | 11 | 11 | 0 | 0 |
+| [206–210](batches-206-210.md) | 7 | 6 | 1 | 0 |
 
 <!-- BEGIN GENERATED VERDICT LISTS -->
 
@@ -53,6 +54,7 @@ Targeted runtime comparisons of FilmCraft pull requests on Linux, from Batch 101
 - [#2525](https://github.com/storytold/filmcraft/pull/2525) · The submitted locked Release render test target failed to compile with four errors. After adapting only those fixtures, the batch used a transition step and passed both CPU pixel checks. At the midpoint, main's samples for the two scaled clips were [1.0, 0.0, 0.0, 1.0]/[0.0, 0.0, 0.5, 0.5]; the batch gave [0.5, 0.0, 0.0, 0.5]/[0.0, 0.0, 0.5, 0.5]. The translucent matte center changed from [0.7509804, 0.0, 0.24901961, 1.0] to [0.5, 0.0, 0.24901961, 0.7490196]. The first clip's red and alpha both reached 0.5, and the second clip kept the expected premultiplied blue. [Batch 159](batches-156-160.md#pr-verdicts)
 - [#4814](https://github.com/storytold/filmcraft/pull/4814) · The tests dragged Source Monitor media and a Project item from their floating viewports onto the root Timeline. The main timeline had 0 and 0 clips after the two drops; the batch had 0 and 0. The existing root-Source-to-floating-Timeline control also passed on both Release builds. [Batch 174](batches-171-175.md#pr-verdicts)
 - [#2453](https://github.com/storytold/filmcraft/pull/2453) · The batch created a new 1080 × 1920 sequence, kept the original untouched and removed the copy with one undo. The corner picture had 32400 orange pixels in the original CPU frame. After the vertical reframe at 28.125% scale and Vec2(Vec2 { x: 1393.3333333333333, y: 480.0 }), the same picture had 0 orange pixels in the candidate frame. [Batch 189](batches-186-190.md#pr-verdicts)
+- [#3812](https://github.com/storytold/filmcraft/pull/3812) · The submitted Release test target failed to compile against the pinned main because two authored fixture calls omit current DeviceCaps and LayerFx turns arguments. With only those fixture arguments supplied, an actual Vulkan readback dispatched both effects where main dispatched neither and changed 9,030 Camera Shake and 5,850 RGB Split channel samples. The end-to-end authored export renderer passed 12 configurations, with maximum p99 pixel error 1 of 255 and maximum mean error 0.156. [Batch 206](batches-206-210.md#pr-verdicts)
 
 ## Inconclusive PRs
 

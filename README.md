@@ -16,6 +16,7 @@ Targeted runtime comparisons of FilmCraft pull requests on Linux, from Batch 101
 | [121–125](batches-121-125.md) | 14 | 14 | 0 | 0 |
 | [126–130](batches-126-130.md) | 9 | 8 | 1 | 0 |
 | [131–135](batches-131-135.md) | 8 | 7 | 1 | 0 |
+| [136–140](batches-136-140.md) | 11 | 9 | 1 | 1 |
 
 <!-- BEGIN GENERATED VERDICT LISTS -->
 
@@ -33,9 +34,11 @@ Targeted runtime comparisons of FilmCraft pull requests on Linux, from Batch 101
 - [#5367](https://github.com/storytold/filmcraft/pull/5367) · Main lacked the frame-size commands and exported 1920 × 1080. The combined draft listed five presets and rendered distinct Fit and Fill 1080 × 1920 frames. It rejected 4 × 4 without changing output, and Undo restored the original pixels. Both resize replies incorrectly reported scaled: 0 because the underlying command returns a clips array. The runtime assertion on the transformed clip count failed. [Batch 118](batches-116-120.md#pr-verdicts)
 - [#4148](https://github.com/storytold/filmcraft/pull/4148) · The submitted scene-detection test failed the locked Release engine build with E0063. Its ClipScenes fixture lacks unanalysed, which main already requires. After adding unanalysed=false in a test-only overlay, the headless proxy attached and the scene result split the clip in two with one source marker. The pending job was cancelled after reopening, and proxy queue ordering passed. Main left completed jobs pending. [Batch 127](batches-126-130.md#pr-verdicts)
 - [#2406](https://github.com/storytold/filmcraft/pull/2406) · The exact submitted Release integration test failed with E0425 because Value lacked an import. With only that test import added, the wheel case ran. Main kept video and audio heights at 60/60. Combined resized video alone with Option and both with Shift, scrolled audio vertically with Cmd, and preserved timeline zoom and sideways scroll in the clip region. [Batch 134](batches-131-135.md#pr-verdicts)
+- [#1631](https://github.com/storytold/filmcraft/pull/1631) · The submitted TrackItem test initializer is missing maintain_pitch, which stopped the locked Release UI test build with E0063. With that test fixture adapted, the batch painted positive peaks above the center line and negative peaks below it. Main drew both upward from the bottom, which stayed available in the batch’s rectified mode. [Batch 136](batches-136-140.md#pr-verdicts)
 
 ## Inconclusive PRs
 
 - [#2518](https://github.com/storytold/filmcraft/pull/2518) · Three paired 24-track, 3-insert runs each measured 10 s of stereo audio on the same pinned logical core. Main took 0.817, 1.204, 1.105 CPU s and the batch took 1.027, 0.803, 1.046 CPU s. Median CPU time changed by -7.1%. The candidate matched the reference reverb samples bit for bit and kept live automation holds after the final keyframe. [Batch 110](batches-106-110.md#pr-verdicts)
+- [#4769](https://github.com/storytold/filmcraft/pull/4769) · Both independently rebuilt locked Release UIs moved the Out edges of two selected clips by the same amount and restored both in one Undo. The paired gesture did not separate the batch from pinned main. [Batch 136](batches-136-140.md#pr-verdicts)
 
 <!-- END GENERATED VERDICT LISTS -->

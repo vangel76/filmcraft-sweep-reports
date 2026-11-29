@@ -11,6 +11,7 @@ Targeted runtime comparisons of FilmCraft pull requests on Linux, from Batch 101
 | --- | ---: | ---: | ---: | ---: |
 | [101–105](batches-101-105.md) | 26 | 25 | 1 | 0 |
 | [106–110](batches-106-110.md) | 13 | 6 | 6 | 1 |
+| [111–115](batches-111-115.md) | 11 | 9 | 2 | 0 |
 
 <!-- BEGIN GENERATED VERDICT LISTS -->
 
@@ -23,6 +24,8 @@ Targeted runtime comparisons of FilmCraft pull requests on Linux, from Batch 101
 - [#5186](https://github.com/storytold/filmcraft/pull/5186) · The standalone local merge rejected both the locked Release CLI build and locked Release engine test build. Cargo metadata gives the new workspace crate filmcraft-insta360 version 0.21.0, while its contributed Cargo.lock entry is 0.20.1. The same locked targets built on pinned main for Batch 103. The submitted tree did not reach the planned native INSV import or LRV proxy playback scenario. [Batch 108](batches-106-110.md#pr-verdicts)
 - [#1182](https://github.com/storytold/filmcraft/pull/1182) · The stock locked CLI build refused its stale lockfile. A diagnostic build with the local workspace package version corrected produced six 160 × 90 AV1 Main frames at 24 fps (level index 8) and one 1920 × 1080 AV1 Main frame at 60000/1001 fps (level index 9). FFmpeg decoded both MP4s without errors. Main rejected both exports because no encoder was registered and created neither file. [Batch 109](batches-106-110.md#pr-verdicts)
 - [#4366](https://github.com/storytold/filmcraft/pull/4366) · The required locked Release UI build failed with E0023. The PR’s one-field Target::SequencePlan match conflicts with main’s two-field variant. A separate Git merge-tree containing only #4366 reproduced the exact source mismatch. [Batch 110](batches-106-110.md#pr-verdicts)
+- [#5357](https://github.com/storytold/filmcraft/pull/5357) · The isolated PR failed to build the locked Release CLI. Both fonts.rs:281 and layout.rs:352 in filmcraft-text pass a skrifa FontRef from read-fonts 0.44.0 into harfrust APIs that expect read-fonts 0.43.3, producing E0308. Pinned main's CLI completed the planned MCP sequence roundtrip and decoded 28,800 non-silent samples from a generated MP3. The candidate could not reach either runtime probe. [Batch 114](batches-111-115.md#pr-verdicts)
+- [#3018](https://github.com/storytold/filmcraft/pull/3018) · Main’s live Create Captions menu immediately created one track. The combined UI Release build failed with E0433 at crates/ui-egui/src/panels/caption_dialog.rs:107 because craft_ui::ComboBox is unavailable, so runtime dialog checks could not run. [Batch 115](batches-111-115.md#pr-verdicts)
 
 ## Inconclusive PRs
 

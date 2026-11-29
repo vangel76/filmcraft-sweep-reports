@@ -10,15 +10,22 @@ Targeted runtime comparisons of FilmCraft pull requests on Linux, from Batch 101
 | Batches | PRs tested | Works in batch | Fails in batch | Inconclusive |
 | --- | ---: | ---: | ---: | ---: |
 | [101–105](batches-101-105.md) | 26 | 25 | 1 | 0 |
+| [106–110](batches-106-110.md) | 13 | 6 | 6 | 1 |
 
 <!-- BEGIN GENERATED VERDICT LISTS -->
 
 ## Failed PRs
 
 - [#4339](https://github.com/storytold/filmcraft/pull/4339) · Both CLI builds exported six DNxHR video frames, confirmed by ffprobe. Both replies named the encoder as software. The combined CLI reply still omitted the promised machine-readable encoder_id and matched the baseline on this field. [Batch 102](batches-101-105.md#pr-verdicts)
+- [#4551](https://github.com/storytold/filmcraft/pull/4551) · The submitted Threshold test fixture failed to compile with E0063 because its FxCtx initializer lacks mask_scale. The diagnostic test-only fixture set mask_scale to 1.0. Main had no Threshold filter. The diagnostic combined CPU filter passed inclusive cutoff, alpha retention, encoded color weighting and fractional cutoff. [Batch 106](batches-106-110.md#pr-verdicts)
+- [#4351](https://github.com/storytold/filmcraft/pull/4351) · At the exact PR head, a standalone clean merge into the pinned baseline fails Cargo --locked because filmcraft-link is still recorded at 0.20.1 instead of workspace 0.21.0. After a local lock-only correction, the headless Craft Link fixture passed open, reopen and undo with the fake EffectCraft peer. [Batch 107](batches-106-110.md#pr-verdicts)
+- [#5332](https://github.com/storytold/filmcraft/pull/5332) · A standalone clean merge of the stacked head fails Cargo --locked because filmcraft-link and filmcraft-plugins are recorded at 0.20.1 instead of 0.21.0. After the local lock-only correction, a benign test plugin requested its grant, appeared in the list, enabled and disabled its command, and was removed through the control surface. [Batch 107](batches-106-110.md#pr-verdicts)
+- [#5186](https://github.com/storytold/filmcraft/pull/5186) · The standalone local merge rejected both the locked Release CLI build and locked Release engine test build. Cargo metadata gives the new workspace crate filmcraft-insta360 version 0.21.0, while its contributed Cargo.lock entry is 0.20.1. The same locked targets built on pinned main for Batch 103. The submitted tree did not reach the planned native INSV import or LRV proxy playback scenario. [Batch 108](batches-106-110.md#pr-verdicts)
+- [#1182](https://github.com/storytold/filmcraft/pull/1182) · The stock locked CLI build refused its stale lockfile. A diagnostic build with the local workspace package version corrected produced six 160 × 90 AV1 Main frames at 24 fps (level index 8) and one 1920 × 1080 AV1 Main frame at 60000/1001 fps (level index 9). FFmpeg decoded both MP4s without errors. Main rejected both exports because no encoder was registered and created neither file. [Batch 109](batches-106-110.md#pr-verdicts)
+- [#4366](https://github.com/storytold/filmcraft/pull/4366) · The required locked Release UI build failed with E0023. The PR’s one-field Target::SequencePlan match conflicts with main’s two-field variant. A separate Git merge-tree containing only #4366 reproduced the exact source mismatch. [Batch 110](batches-106-110.md#pr-verdicts)
 
 ## Inconclusive PRs
 
-No published results with this verdict.
+- [#2518](https://github.com/storytold/filmcraft/pull/2518) · Three paired 24-track, 3-insert runs each measured 10 s of stereo audio on the same pinned logical core. Main took 0.817, 1.204, 1.105 CPU s and the batch took 1.027, 0.803, 1.046 CPU s. Median CPU time changed by -7.1%. The candidate matched the reference reverb samples bit for bit and kept live automation holds after the final keyframe. [Batch 110](batches-106-110.md#pr-verdicts)
 
 <!-- END GENERATED VERDICT LISTS -->

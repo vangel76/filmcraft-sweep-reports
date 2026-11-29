@@ -31,6 +31,7 @@ Targeted runtime comparisons of FilmCraft pull requests on Linux, from Batch 101
 | [196–200](batches-196-200.md) | 5 | 5 | 0 | 0 |
 | [201–205](batches-201-205.md) | 11 | 11 | 0 | 0 |
 | [206–210](batches-206-210.md) | 7 | 6 | 1 | 0 |
+| [211–215](batches-211-215.md) | 6 | 5 | 1 | 0 |
 
 <!-- BEGIN GENERATED VERDICT LISTS -->
 
@@ -55,6 +56,7 @@ Targeted runtime comparisons of FilmCraft pull requests on Linux, from Batch 101
 - [#4814](https://github.com/storytold/filmcraft/pull/4814) · The tests dragged Source Monitor media and a Project item from their floating viewports onto the root Timeline. The main timeline had 0 and 0 clips after the two drops; the batch had 0 and 0. The existing root-Source-to-floating-Timeline control also passed on both Release builds. [Batch 174](batches-171-175.md#pr-verdicts)
 - [#2453](https://github.com/storytold/filmcraft/pull/2453) · The batch created a new 1080 × 1920 sequence, kept the original untouched and removed the copy with one undo. The corner picture had 32400 orange pixels in the original CPU frame. After the vertical reframe at 28.125% scale and Vec2(Vec2 { x: 1393.3333333333333, y: 480.0 }), the same picture had 0 orange pixels in the candidate frame. [Batch 189](batches-186-190.md#pr-verdicts)
 - [#3812](https://github.com/storytold/filmcraft/pull/3812) · The submitted Release test target failed to compile against the pinned main because two authored fixture calls omit current DeviceCaps and LayerFx turns arguments. With only those fixture arguments supplied, an actual Vulkan readback dispatched both effects where main dispatched neither and changed 9,030 Camera Shake and 5,850 RGB Split channel samples. The end-to-end authored export renderer passed 12 configurations, with maximum p99 pixel error 1 of 255 and maximum mean error 0.156. [Batch 206](batches-206-210.md#pr-verdicts)
+- [#3832](https://github.com/storytold/filmcraft/pull/3832) · All nine paired luma, blue and hue-vs-saturation dispatch checks ran on Vulkan and passed, with maximum relative difference 7.87e-5 and zero threshold flips. The authored reel-grade comparison also passed. The authored all-curves test repeatedly failed its PQ extreme-curve case on the RTX 5090: maximum relative difference 1.93e-3 against its 1.0e-3 limit, with zero threshold flips. [Batch 214](batches-211-215.md#pr-verdicts)
 
 ## Inconclusive PRs
 

@@ -24,6 +24,7 @@ Targeted runtime comparisons of FilmCraft pull requests on Linux, from Batch 101
 | [161–165](batches-161-165.md) | 7 | 7 | 0 | 0 |
 | [166–170](batches-166-170.md) | 5 | 4 | 0 | 1 |
 | [171–175](batches-171-175.md) | 5 | 4 | 1 | 0 |
+| [176–180](batches-176-180.md) | 5 | 5 | 0 | 0 |
 | [181–185](batches-181-185.md) | 7 | 7 | 0 | 0 |
 | [196–200](batches-196-200.md) | 5 | 5 | 0 | 0 |
 

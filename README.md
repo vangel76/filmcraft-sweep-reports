@@ -17,6 +17,8 @@ Targeted runtime comparisons of FilmCraft pull requests on Linux, from Batch 101
 | [126–130](batches-126-130.md) | 9 | 8 | 1 | 0 |
 | [131–135](batches-131-135.md) | 8 | 7 | 1 | 0 |
 | [136–140](batches-136-140.md) | 11 | 9 | 1 | 1 |
+| [141–145](batches-141-145.md) | 8 | 6 | 2 | 0 |
+| [146–150](batches-146-150.md) | 6 | 6 | 0 | 0 |
 
 <!-- BEGIN GENERATED VERDICT LISTS -->
 
@@ -35,6 +37,8 @@ Targeted runtime comparisons of FilmCraft pull requests on Linux, from Batch 101
 - [#4148](https://github.com/storytold/filmcraft/pull/4148) · The submitted scene-detection test failed the locked Release engine build with E0063. Its ClipScenes fixture lacks unanalysed, which main already requires. After adding unanalysed=false in a test-only overlay, the headless proxy attached and the scene result split the clip in two with one source marker. The pending job was cancelled after reopening, and proxy queue ordering passed. Main left completed jobs pending. [Batch 127](batches-126-130.md#pr-verdicts)
 - [#2406](https://github.com/storytold/filmcraft/pull/2406) · The exact submitted Release integration test failed with E0425 because Value lacked an import. With only that test import added, the wheel case ran. Main kept video and audio heights at 60/60. Combined resized video alone with Option and both with Shift, scrolled audio vertically with Cmd, and preserved timeline zoom and sideways scroll in the clip region. [Batch 134](batches-131-135.md#pr-verdicts)
 - [#1631](https://github.com/storytold/filmcraft/pull/1631) · The submitted TrackItem test initializer is missing maintain_pitch, which stopped the locked Release UI test build with E0063. With that test fixture adapted, the batch painted positive peaks above the center line and negative peaks below it. Main drew both upward from the bottom, which stayed available in the batch’s rectified mode. [Batch 136](batches-136-140.md#pr-verdicts)
+- [#3766](https://github.com/storytold/filmcraft/pull/3766) · The required locked Release GUI target failed with E0425 in panels.rs. The exact PR adds a call to dragging(ctx), a helper main removed. The call is outside the resolved conflicts. Both CLIs still passed mixed placement, one Undo and incompatible-stream rejection. Main displayed both generated Project rows without order badges. [Batch 144](batches-141-145.md#pr-verdicts)
+- [#4766](https://github.com/storytold/filmcraft/pull/4766) · The submitted tabbed-monitor test imported removed SplitAxis/SplitSize and private Layout/Node types, which blocked the locked Release UI integration target. With a test-only update, main lost Source transport when keyboard focus moved to Project. The batch kept Space on the visible Source at that step, but Source playback was still running after returning to the Timeline, bringing the Program tab forward and pressing Space. Existing export-preview transport passed in both roles. [Batch 145](batches-141-145.md#pr-verdicts)
 
 ## Inconclusive PRs
 
